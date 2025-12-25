@@ -18,7 +18,7 @@ use rtt::handle;
 #[cfg(feature = "async-await")]
 mod csec_waker;
 
-use core::sync::atomic::{AtomicBool, Ordering};
+use portable_atomic::{AtomicBool, Ordering};
 
 #[cfg(not(any(feature = "rtt", feature = "bbq")))]
 compile_error!("You must select at least one of the `rtt` or `bbq` features (or both).");

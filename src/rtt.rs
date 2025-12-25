@@ -1,7 +1,5 @@
-use core::{
-    ptr,
-    sync::atomic::{AtomicUsize, Ordering},
-};
+use core::ptr;
+use portable_atomic::{AtomicUsize, Ordering};
 
 use crate::consts::BUF_SIZE;
 

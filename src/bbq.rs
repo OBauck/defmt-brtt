@@ -1,9 +1,6 @@
 use bbqueue::{BBBuffer, GrantW, Producer};
-use core::{
-    cell::UnsafeCell,
-    mem::MaybeUninit,
-    sync::atomic::{AtomicU8, AtomicUsize, Ordering},
-};
+use core::{cell::UnsafeCell, mem::MaybeUninit};
+use portable_atomic::{AtomicU8, AtomicUsize, Ordering};
 
 #[cfg(feature = "async-await")]
 use crate::csec_waker::CriticalSectionWakerRegistration as Waker;
@@ -79,15 +76,13 @@ pub use bbqueue::SplitGrantR;
 macro_rules! init {
     ($path:path) => {{
         #[no_mangle]
-        static BRTT_INITIALIZED: core::sync::atomic::AtomicU8 =
-            core::sync::atomic::AtomicU8::new(0);
+        static BRTT_INITIALIZED: portable_atomic::AtomicU8 = portable_atomic::AtomicU8::new(0);
         #[allow(deprecated)]
         $path::internal_initialize()
     }};
     () => {{
         #[no_mangle]
-        static BRTT_INITIALIZED: core::sync::atomic::AtomicU8 =
-            core::sync::atomic::AtomicU8::new(0);
+        static BRTT_INITIALIZED: portable_atomic::AtomicU8 = portable_atomic::AtomicU8::new(0);
         #[allow(deprecated)]
         ::defmt_brtt::internal_initialize()
     }};
